@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  
+  <!-- SEO Meta Tags -->
+  <title>SpecForge — From One Prompt to Production SaaS</title>
+  <meta name="description" content="SpecForge transforms your idea into a fully architected, deployed, and publicly accessible SaaS product with RBAC, billing, microservices, and industry-standard specs built-in." />
+  <meta name="keywords" content="SaaS, spec-driven development, AI compiler, developer workflow, microservices, cloud deployment" />
+  <meta name="author" content="SpecForge Team" />
+  
+  <!-- Unique Page ID for Automation Testing -->
+  <meta id="specforge-landing-page-id" data-page-version="2.0.0" />
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  
+  <!-- Linked Modular CSS Stylesheets -->
+  <link href="css/style.css" rel="stylesheet"/>
+  <link href="css/saas-apps.css" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- Custom Cursor Elements -->
+  <div id="cursor"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- NAVIGATION HEADER -->
+  <header>
+    <nav>
+      <div class="logo">
+        <div class="logo-icon">SF</div>
+        <div class="logo-text">Spec<em>Forge</em></div>
+      </div>
+      <div class="nav-links">
+        <span class="nav-pill">● BETA — June 2026</span>
+        <a href="#demo">Live Demo</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/Nandakumar333/SpecForge" target="_blank" rel="noopener">GitHub</a>
+      </div>
+      <button class="nav-cta" onclick="scrollToSection('waitlist')">Join Waitlist</button>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-orb"></div>
+    <div class="hero-orb2"></div>
+
+    <div class="hero-badge">
+      <span class="badge-pulse"></span>
+      Spec-Driven Development • 7-Step AI Pipeline
+    </div>
+
+    <h1 class="hero-title">
+      One prompt.<br>
+      <span class="word-forge">Production SaaS.</span><br>
+      No shortcuts.
+    </h1>
+
+    <p class="hero-sub">
+      SpecForge transforms your idea into a fully architected, deployed, and publicly 
+      accessible SaaS product — with RBAC, billing, microservices, and industry-standard specs baked in.
+    </p>
+
+    <div class="hero-actions">
+      <button class="btn-hero" onclick="scrollToSection('demo')">▶ Try Live Demo</button>
+      <button class="btn-ghost" onclick="scrollToSection('how-it-works')">See how it works →</button>
+    </div>
+
+    <div class="stats-strip reveal">
+      <div class="stat-item">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Spec Stages</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">&lt;10min</div>
+        <div class="stat-label">Idea to Deploy</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Spec-Editable</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">BYO</div>
+        <div class="stat-label">LLM Key</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE HOW IT WORKS -->
+  <section id="how-it-works" class="section" style="background:var(--bg1);border-top:1px solid var(--border)">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">The pipeline</div>
+        <h2 class="section-title">From idea to infra — in 7 specs</h2>
+        <p class="section-desc">Every step is a living document. Edit any spec and the pipeline regenerates everything downstream automatically.</p>
+      </div>
+      <div style="margin-top:3.5rem;position:relative">
+        <!-- Timeline Accent Line -->
+        <div style="position:absolute;left:20px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--emerald),transparent);opacity:.25"></div>
+        <div style="display:flex;flex-direction:column;gap:0">
+          <!-- Timeline Steps List (Dynamically Injected) -->
+          <div id="step-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE PIPELINE DEMO -->
+  <section id="demo" class="demo-section">
+    <div class="demo-inner">
+      <div class="demo-header reveal">
+        <div class="section-eyebrow" style="justify-content:center;display:flex">Interactive Demo</div>
+        <h2 class="section-title" style="text-align:center">Experience SpecForge live — right here</h2>
+        <p class="section-desc" style="margin:0 auto;text-align:center">Walk through all 7 specs interactively. No signup required.</p>
+      </div>
+
+      <div class="demo-container reveal reveal-d1">
+        <div class="demo-topbar">
+          <div class="demo-dots">
+            <div class="demo-dot r"></div>
+            <div class="demo-dot y"></div>
+            <div class="demo-dot g"></div>
+          </div>
+          <div class="demo-tabs" id="demo-tabs"></div>
+          <div class="demo-url">
+            <span class="demo-url-dot"></span>
+            <span id="url-text">specforge.app/new</span>
+          </div>
+        </div>
+
+        <div class="demo-panels" id="demo-panels">
+          <!-- Panels are Injected Dynamically by pipeline.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPEC EDITOR MODAL -->
+  <div class="modal-overlay" id="spec-editor-modal" onclick="closeSpecModal(event)">
+    <div class="modal-container">
+      <div class="modal-header">
+        <div class="modal-title" id="spec-modal-title">Spec Editor — SPEC 03</div>
+        <button class="modal-close" onclick="closeSpecModal(event, true)">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:0.75rem;color:var(--muted);margin-bottom:0.7rem;font-family:'JetBrains Mono',monospace;">Edit specification configuration code below:</div>
+        <textarea class="spec-editor-textarea" id="spec-editor-text" spellcheck="false"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-hero" style="font-size:0.8rem;padding:0.5rem 1rem;background:transparent;border:1px solid var(--border3);color:var(--text);box-shadow:none;" onclick="closeSpecModal(event, true)">Cancel</button>
+        <button class="btn-save-spec" onclick="saveSpecAndCascade()">✓ Save & Cascade Rewrite</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAAS PREVIEW MODAL FRAME -->
+  <div class="preview-overlay" id="preview-app-modal">
+    <div class="preview-container">
+      <div class="preview-browser-header">
+        <div class="browser-actions">
+          <div class="browser-dot close" onclick="closeAppPreview()" title="Close"></div>
+          <div class="browser-dot minimize" onclick="minimizeAppPreview()" title="Minimize"></div>
+          <div class="browser-dot maximize" onclick="maximizeAppPreview()" title="Maximize / Restore"></div>
+        </div>
+        <div class="browser-address-bar">
+          <span class="browser-address-dot"></span>
+          <span id="browser-url-txt">http://localhost:3000</span>
+        </div>
+      </div>
+      <div class="preview-browser-body" id="preview-app-body">
+        <!-- Injected Live SaaS Application Workspace (SaaS CRM, Kanban, Academy, Billing) -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MINIMIZED DOCK ICON CARD -->
+  <div id="minimized-dock-card" onclick="restoreAppPreview()">
+    <span>⚡</span>
+    <span>Restore Live SaaS Demo</span>
+  </div>
+
+  <!-- FLOATING TOAST MESSAGE NOTIFICATION -->
+  <div class="toast-msg" id="floating-toast">
+    <span>⚡</span>
+    <span id="toast-text">Outreach Email successfully dispatched via Notification Service!</span>
+  </div>
+
+  <!-- FEATURES BENTO SECTION -->
+  <section id="features" class="section">
+    <div class="section-inner">
+      <div class="reveal">
+        <div class="section-eyebrow">What's inside</div>
+        <h2 class="section-title">Built for real production,<br/>not prototypes.</h2>
+      </div>
+
+      <div class="features-bento reveal reveal-d1">
+        <div class="feat wide">
+          <div class="feat-icon2">📐</div>
+          <h3>Spec-Driven Development Engine</h3>
+          <p>Every feature, API, data model, and edge case is captured in structured specs before a line of code is written. Modify any spec — the pipeline rewrites everything downstream automatically.</p>
+          <div class="feat-code">
+            <div><span class="fc-comment">// spec.03 — Feature Breakdown</span></div>
+            <div><span class="fc-key">module</span>: <span class="fc-str">"billing"</span>,</div>
+            <div><span class="fc-key">type</span>: <span class="fc-str">"subscription"</span>,</div>
+            <div><span class="fc-key">tiers</span>: [<span class="fc-val">"free"</span>, <span class="fc-val">"pro"</span>, <span class="fc-val">"team"</span>],</div>
+            <div><span class="fc-key">rbac</span>: <span class="fc-val">true</span>, <span class="fc-key">multi_tenant</span>: <span class="fc-val">true</span></div>
+          </div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon2">🔐</div>
+          <h3>RBAC + Multi-tenancy</h3>
+          <p>Roles, permissions, and tenant isolation built in by default. Not bolted on after.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-icon2">🧠</div>
+          <h3>BYO LLM or Use Ours</h3>
+          <p>Plug in OpenAI, Anthropic, Gemini, or any OpenAI-compatible endpoint. Your key, your data.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-icon2">⚡</div>
+          <h3>Full Stack Recommender</h3>
+          <p>Kafka, Redis, PostgreSQL, Next.js — SpecForge recommends the right stack based on your load and resilience requirements.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-icon2">🚀</div>
+          <h3>One-Click Cloud Deploy</h3>
+          <p>Deploy to AWS, GCP, Azure, or SpecForge's managed infra. CI/CD and monitoring included.</p>
+        </div>
+        <div class="feat">
+          <div class="feat-icon2">🔄</div>
+          <h3>Cascade Spec Rewrite</h3>
+          <p>Edit the high-level spec — every dev doc, API contract, and deployment config regenerates automatically.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING PLANS SECTION -->
+  <section id="pricing" class="section" style="background:var(--bg1);border-top:1px solid var(--border)">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center">
+        <div class="section-eyebrow">Pricing</div>
+        <h2 class="section-title">Start free. Scale with your product.</h2>
+        <p class="section-desc" style="margin:0 auto;text-align:center">Feature-based subscriptions — pay only for what your team uses.</p>
+      </div>
+
+      <div class="pricing-grid reveal reveal-d1">
+        <div class="plan">
+          <div class="plan-name">Starter</div>
+          <div class="plan-price2">$0<small>/mo</small></div>
+          <div class="plan-tagline">Explore and prototype with full spec access</div>
+          <ul class="plan-items">
+            <li>3 spec projects per month</li>
+            <li>BYO LLM key required</li>
+            <li>Community cloud deploy</li>
+            <li>All 7 spec stages</li>
+            <li>Public app URL</li>
+          </ul>
+          <button class="plan-cta" onclick="scrollToSection('waitlist')">Get started free</button>
+        </div>
+        <div class="plan featured">
+          <div class="plan-badge2">MOST POPULAR</div>
+          <div class="plan-name">Pro</div>
+          <div class="plan-price2">$49<small>/mo</small></div>
+          <div class="plan-tagline">For indie devs and solo founders shipping fast</div>
+          <ul class="plan-items">
+            <li>Unlimited spec projects</li>
+            <li>SpecForge hosted LLM included</li>
+            <li>Custom domain + SSL</li>
+            <li>Private cloud deploy</li>
+            <li>Kafka + Redis stack support</li>
+            <li>Spec cascade rewrite</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="plan-cta" onclick="scrollToSection('waitlist')">Join waitlist for Pro</button>
+        </div>
+        <div class="plan">
+          <div class="plan-name">Team</div>
+          <div class="plan-price2">$149<small>/mo</small></div>
+          <div class="plan-tagline">For startups with shared spec workspaces</div>
+          <ul class="plan-items">
+            <li>Everything in Pro</li>
+            <li>Shared spec workspace</li>
+            <li>Role-based team access</li>
+            <li>Multi-environment deploys</li>
+            <li>SSO + RBAC</li>
+            <li>Audit logs</li>
+            <li>Dedicated support SLA</li>
+          </ul>
+          <button class="plan-cta" onclick="scrollToSection('waitlist')">Join waitlist</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL PROOF / TESTIMONIALS -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="reveal" style="text-align:center">
+        <div class="section-eyebrow">Early access voices</div>
+        <h2 class="section-title">Built by developers,<br/>for developers.</h2>
+      </div>
+      <div class="quotes-row reveal reveal-d1">
+        <div class="quote-card">
+          <div class="quote-text">"I had a working multi-tenant SaaS scaffold with billing and auth in under 15 minutes. No boilerplate hell. Just a prompt and a real spec."</div>
+          <div class="quote-author">
+            <div class="qa-avatar" style="background:#5b9cf6">AR</div>
+            <div><div class="qa-name">Arjun R.</div><div class="qa-role">Indie Hacker, ProductHunt</div></div>
+          </div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-text">"The spec editing is the killer feature. My team modifies the high-level doc and everything regenerates — API contracts, DB migrations, all of it."</div>
+          <div class="quote-author">
+            <div class="qa-avatar" style="background:#a78bfa">SK</div>
+            <div><div class="qa-name">Sanjana K.</div><div class="qa-role">CTO, early access</div></div>
+          </div>
+        </div>
+        <div class="quote-card">
+          <div class="quote-text">"We replaced 3 weeks of architecture meetings with one SpecForge session. The stack recommender alone is worth it."</div>
+          <div class="quote-author">
+            <div class="qa-avatar" style="background:#00e5a0;color:#000">TM</div>
+            <div><div class="qa-name">Tom M.</div><div class="qa-role">Dev Lead, SaaS agency</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WAITLIST JOINING & DIGITAL TICKET -->
+  <section id="waitlist" class="section" style="background:var(--bg1);border-top:1px solid var(--border)">
+    <div class="section-inner" style="display:flex;justify-content:center">
+      <div class="waitlist-wrap reveal">
+        <div class="wl-glow"></div>
+        <div class="wl-badge"><span class="badge-pulse"></span>Limited early access</div>
+        <h2>Be first to forge your idea.</h2>
+        <p>Join the waitlist for priority beta access + 50% off your first 3 months. We're letting in 200 builders before public launch.</p>
+
+        <!-- Waitlist Input Form Panel -->
+        <div class="wl-form" id="wl-form">
+          <div class="wl-row">
+            <input class="wl-input" id="wl-name" type="text" placeholder="Your name"/>
+            <input class="wl-input" id="wl-email" type="email" placeholder="you@email.com"/>
+          </div>
+          <select class="wl-input" id="wl-role">
+            <option value="" disabled selected>I am a...</option>
+            <option>Indie Hacker</option>
+            <option>Startup Founder</option>
+            <option>Dev Agency</option>
+            <option>Engineering Lead</option>
+            <option>Just curious</option>
+          </select>
+          <textarea class="wl-input wl-textarea" id="wl-idea" placeholder="What SaaS idea do you want to build? (optional)"></textarea>
+          <button class="wl-submit" id="btn-forge-spot" onclick="handleWaitlistSubmit()">Forge My Spot — It's Free →</button>
+          <p class="wl-note">🔒 No spam, ever. Unsubscribe anytime.</p>
+        </div>
+        
+        <!-- Premium VIP Digital Ticket Pass Card -->
+        <div class="vip-pass" id="vip-ticket-pass">
+          <div class="pass-header">
+            <span class="pass-badge">★ SPECFORGE VIP PILOT</span>
+            <span class="pass-id" id="pass-serial-id">SF-2026-9812</span>
+          </div>
+          <div class="pass-body">
+            <div>
+              <div class="pass-field">
+                <div class="pass-label">Holder Name</div>
+                <div class="pass-val" id="pass-user-name">Anonymous</div>
+              </div>
+              <div class="pass-field">
+                <div class="pass-label">Allocated Role</div>
+                <div class="pass-val" id="pass-user-role">Indie Hacker</div>
+              </div>
+              <div class="pass-field" style="margin-bottom:0;">
+                <div class="pass-label">Waitlist Position</div>
+                <div class="pass-val highlight" id="pass-position-num">#148 in queue</div>
+              </div>
+            </div>
+            <div class="pass-barcode-container">
+              <svg width="100%" height="45" viewBox="0 0 100 45" style="background:#fff;padding:4px;border-radius:4px;" aria-label="VIP secure barcode access ID representation">
+                <rect x="5" y="5" width="2" height="35" fill="#000"/>
+                <rect x="9" y="5" width="4" height="35" fill="#000"/>
+                <rect x="15" y="5" width="1" height="35" fill="#000"/>
+                <rect x="18" y="5" width="3" height="35" fill="#000"/>
+                <rect x="23" y="5" width="2" height="35" fill="#000"/>
+                <rect x="27" y="5" width="5" height="35" fill="#000"/>
+                <rect x="34" y="5" width="1" height="35" fill="#000"/>
+                <rect x="37" y="5" width="3" height="35" fill="#000"/>
+                <rect x="42" y="5" width="2" height="35" fill="#000"/>
+                <rect x="46" y="5" width="4" height="35" fill="#000"/>
+                <rect x="52" y="5" width="1" height="35" fill="#000"/>
+                <rect x="55" y="5" width="3" height="35" fill="#000"/>
+                <rect x="60" y="5" width="2" height="35" fill="#000"/>
+                <rect x="64" y="5" width="5" height="35" fill="#000"/>
+                <rect x="71" y="5" width="1" height="35" fill="#000"/>
+                <rect x="74" y="5" width="3" height="35" fill="#000"/>
+                <rect x="79" y="5" width="2" height="35" fill="#000"/>
+                <rect x="83" y="5" width="4" height="35" fill="#000"/>
+                <rect x="89" y="5" width="1" height="35" fill="#000"/>
+                <rect x="92" y="5" width="3" height="35" fill="#000"/>
+              </svg>
+              <span style="font-size:0.5rem;font-family:'JetBrains Mono',monospace;color:var(--muted);">SECURE_ACCESS_VIP</span>
+            </div>
+          </div>
+          <div style="margin-top:1.5rem;display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--border3);padding-top:1rem;flex-wrap:wrap;gap:0.8rem;">
+            <span style="font-size:0.7rem;color:var(--gold);font-weight:700;">✦ Golden Ticket: 50% Off First 3 Months Activated</span>
+            <button class="nav-cta" style="font-size:0.7rem;padding:0.4rem 0.8rem;background:rgba(255,255,255,0.05);border:1px solid var(--border3);color:var(--text);" onclick="alert('Ticket downloaded! Private beta access credentials dispatched via email.')">Download pass</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="logo">
+      <div class="logo-icon">SF</div>
+      <div class="logo-text">Spec<em>Forge</em></div>
+    </div>
+    <p>© 2026 SpecForge — Spec-driven development for the modern web.</p>
+    <div class="footer-links">
+      <a href="https://github.com/Nandakumar333/SpecForge" target="_blank" rel="noopener">GitHub</a>
+      <a href="#demo">Live Demo</a>
+      <a href="#waitlist">Waitlist</a>
+      <a href="#">Privacy</a>
+    </div>
+  </footer>
+
+  <!-- Linked Scripts (dependency order: utils → pipeline → saas-apps → main) -->
+  <script src="js/utils.js"></script>
+  <script src="js/pipeline.js"></script>
+  <script src="js/saas-apps.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
